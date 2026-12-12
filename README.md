@@ -43,11 +43,11 @@ La tolleranza di 2 secondi copre la risoluzione dei dischi FAT32 ed exFAT. Per u
 
 Esegui sempre l'anteprima prima del primo backup.
 
-## Creare un file .exe
+## Eseguibile (.exe)
 
-Metti `backup_pc.pyw`, `backup_icona.ico` e `crea_exe.bat` nella stessa cartella e avvia `crea_exe.bat`. Lo script installa PyInstaller e crea `dist\Backup PC.exe`.
+Nella sezione *Releases* trovi `Backup_PC.exe`, compilato con `crea_exe.bat` da questo sorgente. L'eseguibile non ha firma digitale: SmartScreen può mostrare l'avviso «Windows ha protetto il PC» e alcuni antivirus possono segnalarlo come falso positivo. È un comportamento noto degli eseguibili creati con PyInstaller. 
 
-Questo repository non distribuisce eseguibili già compilati. Un `.exe` PyInstaller senza firma digitale fa scattare spesso SmartScreen o un falso positivo dell'antivirus: compilarlo sul proprio computer dal sorgente leggibile evita il problema e permette di verificare ciò che si esegue.
+Se preferisci non eseguire un file già compilato, crealo tu: metti `backup_pc.pyw`, `backup_icona.ico` e `crea_exe.bat` nella stessa cartella e avvia `crea_exe.bat`. Lo script installa PyInstaller e crea `dist\Backup PC.exe`. Il programma è un solo file leggibile.
 
 ## File che il programma crea
 

@@ -1,0 +1,9 @@
+# Output di PyInstaller (contengono percorsi del tuo computer)
+build/
+dist/
+*.spec
+*.exe
+
+# Python
+__pycache__/
+*.pyc

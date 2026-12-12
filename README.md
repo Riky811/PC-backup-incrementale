@@ -6,6 +6,22 @@ Il programma è un solo file Python. Usa soltanto la libreria standard, non si c
 
 *English summary: a single-file Windows GUI (Python, Tkinter, standard library only) that incrementally backs up chosen folders to an external drive. It copies a file only when the PC version is newer, matches folders that already exist elsewhere on the drive instead of duplicating them, and shortens names that exceed the Windows path limit. It never deletes anything on the drive.*
 
+## Schermate
+
+Le immagini mostrano dati di esempio.
+
+**Anteprima.** Il registro elenca ciò che il programma farebbe, senza copiare nulla.
+
+![Finestra principale dopo l'anteprima](docs/screenshot-principale.png)
+
+**Cartella gemella.** Il programma ha trovato sul disco cartelle simili a quella del PC e chiede quale usare, invece di crearne un doppione.
+
+![Dialogo per scegliere la cartella gemella sul disco](docs/screenshot-cartella-gemella.png)
+
+**Backup completato.** Il registro riporta ogni file copiato e l'esito finale.
+
+![Finestra principale a backup completato](docs/screenshot-backup-completato.png)
+
 ## Cosa fa
 
 1. **Copia solo ciò che serve.** Per ogni file confronta data di modifica e dimensione con la copia sul disco. Se il file del PC non è più recente, salta l'operazione e risparmia tempo e letture.
@@ -45,7 +61,11 @@ Esegui sempre l'anteprima prima del primo backup.
 
 ## Eseguibile (.exe)
 
-Nella sezione *Releases* trovi `Backup_PC.exe`, compilato con `crea_exe.bat` da questo sorgente. L'eseguibile non ha firma digitale: SmartScreen può mostrare l'avviso «Windows ha protetto il PC» e alcuni antivirus possono segnalarlo come falso positivo. È un comportamento noto degli eseguibili creati con PyInstaller. 
+Nella sezione *Releases* trovi `Backup_PC.exe`, compilato con `crea_exe.bat` da questo sorgente. L'eseguibile non ha firma digitale: SmartScreen può mostrare l'avviso «Windows ha protetto il PC» e alcuni antivirus possono segnalarlo come falso positivo. È un comportamento noto degli eseguibili creati con PyInstaller. Per verificare di avere il file originale, confronta il suo hash con quello scritto nelle note della release:
+
+```
+certutil -hashfile Backup_PC.exe SHA256
+```
 
 Se preferisci non eseguire un file già compilato, crealo tu: metti `backup_pc.pyw`, `backup_icona.ico` e `crea_exe.bat` nella stessa cartella e avvia `crea_exe.bat`. Lo script installa PyInstaller e crea `dist\Backup PC.exe`. Il programma è un solo file leggibile.
 
